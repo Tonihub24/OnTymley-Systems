@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="OnTimley Systems — an interactive engineering journey from prototype to production, covering backend development, infrastructure, security, deployment, and continuous improvement.">
-<title>OnTimley Systems | Engineering Journey</title>
+<meta name="description" content="OnTymley Systems — an interactive engineering journey from prototype to production, covering backend development, infrastructure, security, deployment, and continuous improvement.">
+<title>OnTymley Systems | Engineering Journey</title>
 <style>
  /* ========================================================= RESET ========================================================= */
 
@@ -30,7 +30,7 @@ body {
 
   font-family: Arial, Helvetica, sans-serif;
 
-  background: #d7e1d575;
+  background: aliceblue;
 
   color: #f5f7fa;
 
@@ -2082,7 +2082,7 @@ button:focus-visible {
 
 /* =========================================================
 
-   TIMLEY SYSTEMS BRAND HEADER
+   Tymley SYSTEMS BRAND HEADER
 
 \========================================================= */
 
@@ -2092,7 +2092,7 @@ button:focus-visible {
 
 
 
-.brand-timley {
+.brand-Tymley {
 
   color: #ffffff;
 
@@ -2106,19 +2106,6 @@ button:focus-visible {
 
 
 
-.brand-systems {
-
-  color: #60a5fa;
-
-  font-size: clamp(24px, 3.5vw, 36px);
-
-  font-weight: 800;
-
-  letter-spacing: 7px;
-
-  margin-top: 9px;
-
-}
 
 
 
@@ -2474,11 +2461,7 @@ button:focus-visible {
 
   font-weight: 30;
 
-  font-style: italic;
-
   color: #2887f3;
-
-  transform: rotate(-8deg);
 
   margin-right: 5px;
 
@@ -2504,7 +2487,7 @@ button:focus-visible {
 
 
 
-.brand-timley {
+.brand-Tymley {
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: clamp(42px, 7.5vw, 64px);
@@ -2524,27 +2507,6 @@ button:focus-visible {
 
 
 
-.brand-systems {
-
-  display: block;
-
-  flex-basis: auto;
-
-  text-align: right;
-
-  font-size: 0.65rem;
-
-  letter-spacing: 2px;
-
-  margin-top: 13px;
-
-  margin-right: 0;
-
-  color: #048fb9;
-
-  line-height: 1;
-
-}
 
 
 
@@ -2558,12 +2520,11 @@ button:focus-visible {
 </style>
 <style>
 :root {
-  --bg: #d7e1d5ed;
+  --bg: aliceblue;
   --blue: #2887f3;
   --dark: #111827;
   --cyan: #0891b2;
 }
-
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -2571,12 +2532,11 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background-color: aliceblue !important;
   color: var(--dark);
   font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;
 }
-
 .landing {
   min-height: 100vh;
   display: flex;
@@ -2585,6 +2545,81 @@ body {
   justify-content: center;
   text-align: center;
   padding: 30px 20px;
+}
+/* =========================================
+   FLOATING CLOCK — CIRCULAR FRAME
+========================================= */
+/* =========================================
+   FLOATING CLOCK — OPEN LEFT CIRCLE
+========================================= */
+
+
+
+/* =========================================
+   FLOATING CLOCK — REAL-TIME DESIGN
+========================================= */
+
+.floating-clock {
+  position: absolute;
+  left: 59.5%;
+  top: 43%;
+  width: 43px;
+  height: 76px;
+  z-index: 0;
+  pointer-events: none;
+
+  border: 2px solid rgba(40, 135, 243, .65);
+  border-left-color: transparent;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, .12);
+
+  box-shadow:
+    0 0 16px rgba(40, 135, 243, .16),
+    inset 0 0 12px rgba(40, 135, 243, .08);
+
+  opacity: .75;
+  transform: translate(-50%, -50%);
+}
+
+.clock-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 10px;
+  translate: -50% 0;
+  will-change: transform;
+}
+
+.clock-hour {
+  width: 3px;
+  height: 30px;
+  background: #101112;
+}
+
+.clock-minute {
+  width: 2px;
+  height: 35px;
+  background: #0891b2;
+}
+
+.clock-second {
+  width: 1px;
+  height: 44px;
+  background: #ef4444;
+}
+
+.clock-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #111827;
+  transform: translate(-50%, -50%);
+  z-index: 2;
 }
 
 /* Interactive engineering map arranged as a circular feedback loop behind the hero. */
@@ -2631,13 +2666,11 @@ body {
   font-family: "Comic Sans MS";
   font-size: clamp(29px, 5vw, 42px);
   font-weight: 700;
-  font-style: italic;
   color: var(--blue);
-  transform: rotate(-8deg);
   margin-right: -4px;
 }
 
-.brand-timley {
+.brand-Tymley {
   font-family: Arial, Helvetica, sans-serif;
 
   font-size: clamp(42px, 7.5vw, 64px);
@@ -2661,9 +2694,10 @@ body {
   padding-right: 3px;
   font-family: monospace;
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 14px;
   color: var(--cyan);
 }
+
 
 .slogan {
   max-width: 850px;
@@ -2755,11 +2789,78 @@ body {
   transform: translateY(-2px);
 }
 
+/* =========================================
+   FOOTER SCROLL BLUR EFFECT
+========================================= */
+
+body {
+  --footer-blur: 0px;
+}
+
+/* Everything behind the footer */
+main,
+.journey-section {
+  transition: filter .35s ease;
+}
+
+/* Blur activated by JavaScript */
+body.footer-blurring main,
+body.footer-blurring .journey-section {
+  filter: blur(5px);
+}
+
+/* Footer stays sharp */
+footer {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+}
+/* MOBILE CLOCK POSITION */
+@media (max-width: 768px) {
+  .floating-clock {
+    left: calc(50% + 74px);
+    top: 42%;
+    transform: translate(-50%, -50%);
+  }
+}
 @media (max-width: 600px) {
   .brand-header { margin-bottom: 32px; }
   .slogan { font-size: 17px; letter-spacing: 1px; }
   .journey-section { padding: 58px 10px 50px; }
   .journey-intro { margin: 16px auto 35px; font-size: 13px; }
+}
+/* =========================================
+   SITE FOOTER
+========================================= */
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 22px 16px;
+  background: #080b12;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
 </style>
 </head>
@@ -2767,13 +2868,26 @@ body {
 
 <main class="landing" id="top">
   <div class="landing-journey-bg" aria-hidden="true">
+
+<div class="floating-clock" aria-hidden="true">
+
+  <div class="clock-hand clock-hour"></div>
+
+  <div class="clock-hand clock-minute"></div>
+
+  <div class="clock-hand clock-second"></div>
+
+  <div class="clock-center"></div>
+
+</div>
+
   <section
 
   class="journey"
 
   id="journey"
 
-  aria-label="OnTimley Systems engineering journey"
+  aria-label="OnTymley Systems engineering journey"
 
 >
 
@@ -4137,15 +4251,29 @@ body {
 
 </section>
   </div>
-  <a href="#journey-experience" class="brand-header" aria-label="OnTimley Systems — explore the engineering journey">
+  <a href="#journey-experience" class="brand-header" aria-label="OnTymley Systems — explore the engineering journey">
     <div class="brand-name">
       <span class="brand-on">On</span>
-      <span class="brand-timley">Timley</span>
+      <span class="brand-Tymley">Tymley</span>
     </div>
     <span class="brand-systems">SYSTEMS</span>
   </a>
 <a href="index2.html" class="welcome">WELCOME</a>
 </main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="currentYear"></span> OnTymley Systems. All rights reserved.</p>
+
+  <nav aria-label="Legal">
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+</footer>
+
+<script>
+  document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+</script>
+
 <script>
 /* Circular positioning for the decorative hero graph. */
 (() => {
@@ -4784,6 +4912,50 @@ nodes.forEach(node => {
 
 });
 
+/* =========================================
+   REAL-TIME FLOATING CLOCK
+========================================= */
+
+function updateFloatingClock() {
+  const clocks = document.querySelectorAll(".floating-clock");
+
+  const now = new Date();
+
+  const seconds = now.getSeconds();
+  const minutes = now.getMinutes();
+  const hours = now.getHours() % 12;
+
+  const secondAngle = seconds * 6;
+  const minuteAngle = (minutes * 6) + (seconds * 0.1);
+  const hourAngle = (hours * 30) + (minutes * 0.5);
+
+  clocks.forEach(clock => {
+    const hourHand = clock.querySelector(".clock-hour");
+    const minuteHand = clock.querySelector(".clock-minute");
+    const secondHand = clock.querySelector(".clock-second");
+
+    if (hourHand) {
+      hourHand.style.transform =
+        `rotate(${hourAngle}deg)`;
+    }
+
+    if (minuteHand) {
+      minuteHand.style.transform =
+        `rotate(${minuteAngle}deg)`;
+    }
+
+    if (secondHand) {
+      secondHand.style.transform =
+        `rotate(${secondAngle}deg)`;
+    }
+  });
+}
+
+// Synchronise immediately and update every second.
+updateFloatingClock();
+
+setInterval(updateFloatingClock, 1000);
+
 
 
 
@@ -4832,8 +5004,7 @@ function animateLoopText() {
 
   }
 
-}F
-
+}
 
 
 animateLoopText();
