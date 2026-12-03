@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <title>OnTimley Systems</title>
+  <title>OnTymley Systems</title>
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="OnTimley Systems — from prototype to production. Discover what you can build.">
+  <meta name="description" content="OnTymley Systems — from prototype to production. Discover what you can build.">
 
   <style>
 
 :root {
   --bg: #ffffff;
-  --panel: #ffffff;
+  --panel: aliceblue;
   --text: #111827;
   --muted: #64748b;
   --blue: #2563eb;
@@ -68,7 +68,7 @@ body {
 body {
   margin: 55px;
   min-height: 100vh;
-  background: #d7e1d5ed;
+  background: aliceblue;
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;
@@ -130,8 +130,12 @@ input:focus-visible {
   padding-right: 2px;
   font-family: var(--mono);
   font-size: 9px;
-  letter-spacing: 4px;
+  letter-spacing: 8px;
   color: var(--cyan);
+
+  text-shadow:
+    0 6px 1px rgba(0, 0, 0, 0.18),
+    0 8px 5px rgba(0, 0, 0, 0.12);
 }
 
 .header-label {
@@ -148,13 +152,17 @@ input:focus-visible {
   font-family: "Comic Sans MS";
   font-size: clamp(29px, 3vw, 22px);
   font-weight: 700;
-  font-style: italic;
   color: #2887f3;
-  transform: rotate(-8deg);
   margin-right: -4px;
+
+text-shadow:
+  0 1px 1px rgba(0, 0, 0, .25),
+  0 3px 2px rgba(0, 0, 0, .22),
+  0 5px 4px rgba(0, 0, 0, .14),
+  0 6px 8px rgba(40, 135, 243, .12);
 }
 
-.brand-timley {
+.brand-Tymley {
     
     font-size: clamp(24px, 5vw, 42px);
     font-weight: 800;
@@ -227,6 +235,7 @@ input:focus-visible {
   letter-spacing: 2px;
   cursor: pointer;
   transition: background 0.25s ease, color 0.25s ease;
+  border-radius: 8px;
 }
 
 .signup-trigger:hover,
@@ -786,7 +795,7 @@ input:focus-visible {
 .review-dashboard {
   position: fixed;
   left: 20px;
-  top: 50%;
+  top: 48%;
   transform: translateY(-50%);
   z-index: 1;
 
@@ -1103,7 +1112,7 @@ footer {
   }
 
   .brand-on,
-  .brand-timley {
+  .brand-Tymley {
     font-size: 27px;
   }
 
@@ -1144,17 +1153,16 @@ footer {
   .confidence-card {
     padding: 20px;
   }
-
   .confidence-footer {
     align-items: flex-start;
     flex-direction: column;
   }
 
+} /* CLOSE THE FIRST MOBILE MEDIA QUERY */
 
 /* MOBILE LAYOUT */
 
 @media (max-width: 650px) {
-
   .review-dashboard {
     display: grid !important;
     position: relative !important;
@@ -1270,6 +1278,26 @@ body:has(#signupForm:not([hidden])) #signupForm {
   visibility: visible;
   z-index: 999999;
 }
+.production-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  color: #2887f3;
+  border: 1px solid rgba(40, 135, 243, .45);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s ease;
+}
+
+.production-link:hover {
+  background: rgba(40, 135, 243, .10);
+  border-color: #2887f3;
+  box-shadow: 0 0 18px rgba(40, 135, 243, .18);
+}
 
 /* =====================================
    MOBILE — DASHBOARD UNDER CONFIDENCE
@@ -1362,16 +1390,117 @@ body:has(#signupForm:not([hidden])) #signupForm {
   }
 }
 
-  </style>
+/* =====================================
+   HAMBURGER MENU
+===================================== */
+
+.site-header {
+  position: relative;
+}
+
+.header-menu {
+  position: absolute;
+  top: 5px;
+  right: 0;
+  z-index: 9999;
+}
+
+.menu-toggle {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #dce7f8;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.menu-toggle span {
+  width: 19px;
+  height: 2px;
+  background: #111;
+  border-radius: 10px;
+  transition: .3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* VERTICAL BUBBLES */
+
+.menu-dropdown {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: 155px;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.menu-dropdown a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 135px;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 40px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #dce7f8;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .25s ease;
+}
+
+.menu-dropdown a:hover {
+  background: #1454c8;
+  color: #fff;
+  transform: translateX(-5px);
+}
+
+.menu-dropdown[hidden] {
+  display: none !important;
+} 
+ /* MAKE TYMLEY THICKER ON MOBILE */
+@media (max-width: 700px) {
+  .brand-Tymley {
+    font-weight: 900 !important;
+    -webkit-text-stroke: 1px #111827;
+  }
+}
+</style>
 </head>
 <body>
 
  <!-- HEADER -->
 <header class="site-header">
 
-  <a class="brand-header" href="#" aria-label="OnTimley Systems home">
+  <a class="brand-header" href="#" aria-label="OnTymley Systems home">
     <span class="brand-name">
-      <span class="brand-on">On</span><span class="brand-timley">Timley</span>
+      <span class="brand-on">On</span><span class="brand-Tymley">Tymley</span>
     </span>
     <span class="brand-systems">SYSTEMS</span>
   </a>
@@ -1379,6 +1508,34 @@ body:has(#signupForm:not([hidden])) #signupForm {
   <div class="header-label">
     UNDERSTAND WHAT YOU BUILD. OWN WHAT YOU CREATE. CONTROL WHAT HAPPENS NEXT.
   </div>
+
+<!-- HAMBURGER MENU -->
+<div class="header-menu">
+
+  <button
+    class="menu-toggle"
+    id="menuToggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="menuDropdown"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="menu-dropdown" id="menuDropdown" hidden>
+
+    <!-- Change these paths to your actual login/logout files -->
+    <a href="/login.php">
+      <i class="fa-solid fa-right-to-bracket"></i>
+      &nbsp; Login
+    </a>
+
+
+  </nav>
+</div>
 
 </header>
 
@@ -1403,6 +1560,9 @@ body:has(#signupForm:not([hidden])) #signupForm {
     >
       JOIN NOW +
     </button>
+   <a href="deployment.html" class="production-link">
+      VIEW PRODUCTION <span>→</span>
+    </a>
 
 
 
@@ -1411,7 +1571,7 @@ body:has(#signupForm:not([hidden])) #signupForm {
     <section
       class="form-container"
       id="signupForm"
-      aria-label="Get started with OnTimley Systems"
+      aria-label="Get started with OnTymley Systems"
       hidden
       inert
     >
@@ -1498,7 +1658,7 @@ body:has(#signupForm:not([hidden])) #signupForm {
           <span class="Welcome-text">Welcome to</span>
           <img
             src="photopealogo.png"
-            alt="OnTimley Systems"
+            alt="OnTymley Systems"
           >
         </div>
 
@@ -1537,7 +1697,7 @@ body:has(#signupForm:not([hidden])) #signupForm {
         </button>
 
         <p class="form-note">
-          Stay connected with OnTimley Systems.
+          Stay connected with OnTymley Systems.
         </p>
 
         <p class="form-status" id="signupStatus" role="status"></p>
@@ -1740,7 +1900,7 @@ body:has(#signupForm:not([hidden])) #signupForm {
 
   <!-- FOOTER -->
   <footer>
-    LEARN. BUILD. GROW. &nbsp; / &nbsp; ONTIMLEY SYSTEMS;
+    LEARN. BUILD. GROW. &nbsp; / &nbsp; ONTymley SYSTEMS;
   </footer>
 
   <!-- SIGNUP INTERACTION -->
@@ -1759,7 +1919,7 @@ body:has(#signupForm:not([hidden])) #signupForm {
     const optionDescriptions = {
       IDEA: "You have a design or idea and want help bringing it to life.",
 
-      EXISTING: "Great — you're already building. We don't want you to restart your journey just because you're new to OnTimley Systems. We'll meet you where your project is today. Whether your app is unfinished, already working, or live and needs improvement, we'll help you identify what you need and determine your next step. Your progress matters. Let's build from there.",
+      EXISTING: "Great — you're already building. We don't want you to restart your journey just because you're new to OnTymley Systems. We'll meet you where your project is today. Whether your app is unfinished, already working, or live and needs improvement, we'll help you identify what you need and determine your next step. Your progress matters. Let's build from there.",
 
       EXPLORE: "You're starting fresh and want to explore what you can build."
     };
@@ -1866,6 +2026,38 @@ body:has(#signupForm:not([hidden])) #signupForm {
         trigger.focus();
       }
     });
+
+// HAMBURGER MENU
+const menuToggle = document.getElementById("menuToggle");
+const menuDropdown = document.getElementById("menuDropdown");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = !menuDropdown.hidden;
+
+  menuDropdown.hidden = isOpen;
+  menuToggle.classList.toggle("active", !isOpen);
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+});
+
+document.addEventListener("click", (event) => {
+  if (
+    !menuToggle.contains(event.target) &&
+    !menuDropdown.contains(event.target)
+  ) {
+    menuDropdown.hidden = true;
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    menuDropdown.hidden = true;
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
   </script>
 
 </body>
