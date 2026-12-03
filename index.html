@@ -2476,19 +2476,15 @@ button:focus-visible {
 
 
 .brand-name {
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: flex-end;
-
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
 }
 
 
-
 .brand-Tymley {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica;
 
   font-size: clamp(42px, 7.5vw, 64px);
 
@@ -2534,7 +2530,7 @@ body {
   min-height: 100vh;
   background-color: aliceblue !important;
   color: var(--dark);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica;
   overflow-x: hidden;
 }
 .landing {
@@ -2545,81 +2541,6 @@ body {
   justify-content: center;
   text-align: center;
   padding: 30px 20px;
-}
-/* =========================================
-   FLOATING CLOCK — CIRCULAR FRAME
-========================================= */
-/* =========================================
-   FLOATING CLOCK — OPEN LEFT CIRCLE
-========================================= */
-
-
-
-/* =========================================
-   FLOATING CLOCK — REAL-TIME DESIGN
-========================================= */
-
-.floating-clock {
-  position: absolute;
-  left: 59.5%;
-  top: 43%;
-  width: 43px;
-  height: 76px;
-  z-index: 0;
-  pointer-events: none;
-
-  border: 2px solid rgba(40, 135, 243, .65);
-  border-left-color: transparent;
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, .12);
-
-  box-shadow:
-    0 0 16px rgba(40, 135, 243, .16),
-    inset 0 0 12px rgba(40, 135, 243, .08);
-
-  opacity: .75;
-  transform: translate(-50%, -50%);
-}
-
-.clock-hand {
-  position: absolute;
-  left: 50%;
-  bottom: 50%;
-  transform-origin: 50% 100%;
-  border-radius: 10px;
-  translate: -50% 0;
-  will-change: transform;
-}
-
-.clock-hour {
-  width: 3px;
-  height: 30px;
-  background: #101112;
-}
-
-.clock-minute {
-  width: 2px;
-  height: 35px;
-  background: #0891b2;
-}
-
-.clock-second {
-  width: 1px;
-  height: 44px;
-  background: #ef4444;
-}
-
-.clock-center {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #111827;
-  transform: translate(-50%, -50%);
-  z-index: 2;
 }
 
 /* Interactive engineering map arranged as a circular feedback loop behind the hero. */
@@ -2661,17 +2582,24 @@ body {
   align-items: baseline;
   white-space: nowrap;
 }
-
 .brand-on {
   font-family: "Comic Sans MS";
   font-size: clamp(29px, 5vw, 42px);
   font-weight: 700;
   color: var(--blue);
   margin-right: -4px;
+
+  text-shadow:
+  0 2px 1px rgba(0, 0, 0, .25),
+  0 6px 3px rgba(0, 0, 0, .30),
+  0 10px 5px rgba(0, 0, 0, .28),
+  0 15px 9px rgba(0, 0, 0, .22),
+  0 21px 14px rgba(0, 0, 0, .16),
+  0 26px 20px rgba(40, 135, 243, .20);
 }
 
 .brand-Tymley {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica;
 
   font-size: clamp(42px, 7.5vw, 64px);
 
@@ -2693,11 +2621,15 @@ body {
   margin-top: 8px;
   padding-right: 3px;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 13.5px;
+  font-weight: 800;
   letter-spacing: 14px;
   color: var(--cyan);
-}
 
+  text-shadow:
+    0 6px 1px rgba(0, 0, 0, 0.18),
+    0 8px 5px rgba(0, 0, 0, 0.12);
+}
 
 .slogan {
   max-width: 850px;
@@ -2862,6 +2794,51 @@ footer {
   color: #ffffff;
   text-decoration: underline;
 }
+/* MAKE TYMLEY THICKER ON MOBILE */
+@media (max-width: 700px) {
+  .brand-Tymley {
+    font-weight: 900 !important;
+    -webkit-text-stroke: 1px #111827;
+  }
+}
+/* =========================================
+   MOBILE BRAND ALIGNMENT
+========================================= */
+
+@media (max-width: 700px) {
+
+  .brand-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .brand-on {
+    font-size: clamp(42px, 7.5vw, 64px);
+    line-height: 1.08;
+    font-weight: 700;
+    margin-right: -4px;
+  }
+
+  .brand-Tymley {
+    font-size: clamp(42px, 7.5vw, 64px);
+    line-height: 1.08;
+    font-weight: 900;
+  }
+
+  .brand-systems {
+    width: 100%;
+    align-self: stretch;
+    text-align: right;
+    margin-top: 3px;
+    padding-right: 0;
+    font-size: 12px;
+    letter-spacing: 10px;
+  }
+
+}
+
 </style>
 </head>
 <body>
@@ -2869,17 +2846,6 @@ footer {
 <main class="landing" id="top">
   <div class="landing-journey-bg" aria-hidden="true">
 
-<div class="floating-clock" aria-hidden="true">
-
-  <div class="clock-hand clock-hour"></div>
-
-  <div class="clock-hand clock-minute"></div>
-
-  <div class="clock-hand clock-second"></div>
-
-  <div class="clock-center"></div>
-
-</div>
 
   <section
 
@@ -4252,10 +4218,12 @@ footer {
 </section>
   </div>
   <a href="#journey-experience" class="brand-header" aria-label="OnTymley Systems — explore the engineering journey">
-    <div class="brand-name">
-      <span class="brand-on">On</span>
-      <span class="brand-Tymley">Tymley</span>
-    </div>
+   <div class="brand-name">
+  <span class="brand-on">On</span>
+  <span class="brand-Tymley">Tymley</span>
+
+ 
+</div>
     <span class="brand-systems">SYSTEMS</span>
   </a>
 <a href="index2.html" class="welcome">WELCOME</a>
