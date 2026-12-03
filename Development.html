@@ -1,0 +1,2950 @@
+
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Tymley — Backend Engineering</title> <style> /* ========================================================= RESET ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #080b12;
+  color: #f5f7fa;
+  overflow-x: hidden;
+}
+
+button,
+.node {
+  -webkit-tap-highlight-color: transparent;
+}
+/* =========================================================
+   BACKGROUND SOFTWARE LOOP
+========================================================= */
+
+.loop-background {
+  position: absolute;
+
+  left: -1px;
+  top: 42%;
+
+  width: 300px;
+
+  z-index: 14;
+
+  pointer-events: none;
+
+  text-align: left;
+
+  opacity: .2;
+
+  transform: translateY(-50%);
+
+  user-select: none;
+}
+
+.loop-background .loop-eyebrow {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #60a5fa;
+
+  font-size: 6px;
+
+  font-weight: 700;
+
+  letter-spacing: .2em;
+
+  text-transform: uppercase;
+}
+
+.loop-background strong {
+  display: block;
+
+  color: #94a3b8;
+
+  font-size: clamp(38px, 5vw, 64px);
+
+  line-height: .9;
+
+  letter-spacing: -4px;
+}
+
+.loop-background p {
+  margin: 25px 0 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+
+  letter-spacing: .05em;
+}
+.loop-steps {
+  margin-top: 25px;
+
+  color: #64748b;
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  letter-spacing: .05em;
+}
+
+.loop-steps span {
+  display: block;
+
+  opacity: .18;
+
+  transform: translateX(-8px);
+
+  transition:
+    opacity .5s ease,
+    color .5s ease,
+    transform .5s ease,
+    text-shadow .5s ease;
+}
+
+.loop-steps span.active {
+  opacity: 1;
+
+  color: #fb923c;
+
+  transform: translateX(8px);
+
+  text-shadow:
+    0 0 12px
+    rgba(251,146,60,.35);
+}
+
+
+.loop-arrow {
+  margin-top: 15px;
+
+  color: #fb923c;
+
+  font-size: 40px;
+
+  opacity: .7;
+
+  animation:
+    loopFloat
+    4s
+    ease-in-out
+    infinite;
+}
+
+@keyframes loopFloat {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(10px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+  min-height: 100vh;
+  padding: 80px 20px 120px;
+  text-align: center;
+}
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #26324a;
+  border-radius: 999px;
+  color: #7dd3fc;
+  background: rgba(125, 211, 252, .03);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  margin-bottom: 25px;
+}
+
+/* =========================================================
+   HEADLINE
+========================================================= */
+
+
+h1 {
+  font-size: clamp(33px, 7vw, 40px);
+  line-height: 1;
+  margin: 88px 0 0;
+  letter-spacing: -1px;
+}
+
+h1 span {
+  color: #60a5fa;
+}
+
+/* =========================================================
+   SUBTITLE
+========================================================= */
+
+.subtitle {
+  max-width: 700px;
+  margin: 25px auto 70px;
+  color: #9ca3af;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   JOURNEY
+========================================================= */
+/* =========================================================
+   JOURNEY
+========================================================= */
+
+.journey {
+  position: relative;
+  width: 100%;
+  max-width: 199000px;
+  min-height: 1450px;
+  margin: 0 auto;
+  padding: 20px 0 80px;
+}
+
+/* =========================================================
+   DESKTOP — COMPACT ENGINEERING JOURNEY
+========================================================= */
+
+@media (min-width: 701px) {
+
+  .node {
+    width: 220px;
+    padding: 18px;
+  }
+
+  .git {
+    width: 250px;
+  }
+
+  .node strong {
+    font-size: 17px;
+  }
+
+  .node p {
+    font-size: 13px;
+  }
+
+  .git strong,
+  .final strong {
+    font-size: 21px;
+  }
+
+}
+
+
+/* =========================================================
+   SVG CONNECTIONS
+========================================================= */
+
+.connections {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+
+  overflow: visible;
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   BASE CONNECTION
+   The engineering path should always be visible.
+========================================================= */
+
+.connection {
+  fill: none;
+
+  stroke: #475569;
+  stroke-width: .35;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  opacity: .65;
+
+  transition:
+    stroke .35s ease,
+    opacity .35s ease,
+    stroke-width .35s ease,
+    filter .35s ease;
+}
+
+
+/* =========================================================
+   EXPLORING STATE
+   When a node is selected, everything else recedes.
+========================================================= */
+
+.journey.is-exploring .connection {
+  opacity: .12;
+}
+
+
+/* =========================================================
+   ACTIVE / RELATED CONNECTION
+   Main engineering path = BLUE
+========================================================= */
+
+.connection.related {
+  stroke: #60a5fa;
+  stroke-width: 1.1;
+
+  opacity: 1;
+
+  filter:
+    drop-shadow(
+      0 0 5px
+      rgba(96,165,250,.55)
+    )
+
+    drop-shadow(
+      0 0 12px
+      rgba(96,165,250,.18)
+    );
+}
+
+
+/* =========================================================
+   GIT / CHANGE CONNECTIONS
+   Change management = ORANGE
+========================================================= */
+
+.git-connection {
+  stroke: #9a4b20;
+
+  stroke-width: .25;
+
+  opacity: .3;
+}
+
+.git-connection.related {
+  stroke: #fb923c;
+
+  stroke-width: 1.00;
+
+  opacity: 1;
+
+  filter:
+    drop-shadow(
+      0 0 6px
+      rgba(251,146,60,.65)
+    )
+
+    drop-shadow(
+      0 0 14px
+      rgba(251,146,60,.2)
+    );
+}
+
+
+/* =========================================================
+   SOFTWARE FEEDBACK LOOP
+   Debugging → Change → Development
+========================================================= */
+
+.loop-connection {
+  stroke: #f97316;
+
+  stroke-width: .11;
+
+  stroke-dasharray: 2.5 3.5;
+
+  opacity: .5;
+
+  animation:
+    flowLoop
+    3.9s
+    linear
+    infinite;
+}
+
+.loop-connection.related {
+  stroke: #fb923c;
+
+  stroke-width: 1.25;
+
+  opacity: 1;
+
+  filter:
+    drop-shadow(
+      0 0 6px
+      rgba(251,146,60,.7)
+    )
+
+    drop-shadow(
+      0 0 15px
+      rgba(251,146,60,.2)
+    );
+}
+
+
+/* =========================================================
+   LOOP FLOW ANIMATION
+========================================================= */
+
+@keyframes flowLoop {
+
+  to {
+    stroke-dashoffset: -12;
+  }
+
+}
+
+
+/* =========================================================
+   NODE
+========================================================= */
+
+.node {
+  position: absolute;
+
+  z-index: 5;
+
+  width: 250px;
+
+  padding: 22px;
+
+  border:
+    1px solid
+    #26324a;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #101622,
+      #0b0f18
+    );
+
+  opacity: .6;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    background .35s ease,
+    filter .35s ease;
+}
+
+
+/* =========================================================
+   NODE HOVER / ACTIVE
+========================================================= */
+
+.node:hover,
+.node.active {
+  opacity: 1;
+
+  transform:
+    translate(-50%, -50%)
+    scale(1.045);
+
+  border-color:
+    #60a5fa;
+
+  background:
+    linear-gradient(
+      145deg,
+      #111c2e,
+      #0c121e
+    );
+
+  box-shadow:
+
+    0 0 0 1px
+    rgba(96,165,250,.15),
+
+    0 0 30px
+    rgba(96,165,250,.18),
+
+    0 15px 50px
+    rgba(0,0,0,.35);
+}
+
+
+/* =========================================================
+   UNRELATED NODES
+========================================================= */
+
+.journey.is-exploring
+.node:not(.active):not(.related) {
+
+  opacity: .12;
+
+  filter:
+    saturate(.3)
+    brightness(.7);
+}
+
+
+/* =========================================================
+   RELATED NODES
+========================================================= */
+
+.node.related {
+
+  opacity: .85 !important;
+
+  border-color:
+    rgba(96,165,250,.65);
+
+  box-shadow:
+
+    0 0 0 1px
+    rgba(96,165,250,.08),
+
+    0 0 25px
+    rgba(96,165,250,.12);
+}
+
+
+/* =========================================================
+   NODE TEXT
+========================================================= */
+
+.node small {
+
+  display: block;
+
+  margin-bottom: 8px;
+
+  color:
+    #64748b;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: .12em;
+
+  text-transform: uppercase;
+}
+
+.node strong {
+
+  display: block;
+
+  font-size: 19px;
+
+  line-height: 1.2;
+
+  letter-spacing: -.3px;
+}
+
+.node p {
+
+  margin: 10px 0 0;
+
+  color:
+    #7d899c;
+
+  font-size: 14px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   POSITIONS
+========================================================= */
+
+.prototype {
+
+  left: 50%;
+  top: 5%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.backend {
+
+  left: 27%;
+  top: 14%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.api {
+
+  left: 21%;
+  top: 25%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.database {
+
+  left: 24%;
+  top: 39%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.testing {
+
+  left: 24%;
+  top: 48%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.security {
+
+  left: 36%;
+  top: 48%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+
+/* =========================================================
+   GIT / CHANGE SIDE
+========================================================= */
+
+.git {
+
+  left: 73%;
+  top: 14%;
+
+  width: 290px;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-color:
+    #f97316;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(75,34,20,.65),
+      #0c1018
+    );
+}
+
+.history {
+
+  left: 85%;
+  top: 27%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.branches {
+
+  left: 72%;
+  top: 27%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.review {
+
+  left: 82%;
+  top: 39%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.cicd {
+
+  left: 72%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+
+/* =========================================================
+   END OF JOURNEY
+========================================================= */
+
+.release {
+
+  left: 72%;
+  top: 62%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.production {
+
+  left: 50%;
+  top: 74%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.users {
+
+  left: 50%;
+  top: 83%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.problems {
+
+  left: 50%;
+  top: 91%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.debugging {
+
+  left: 82%;
+  top: 50%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+
+/* =========================================================
+   START NODE
+========================================================= */
+
+.start {
+
+  border-color:
+    #2563eb;
+
+  animation:
+    floatStart
+    6s
+    ease-in-out
+    infinite;
+}
+
+.start:hover,
+.start.active {
+
+  animation-play-state:
+    paused;
+
+  border-color:
+    #60a5fa;
+}
+
+
+/* =========================================================
+   SECURITY
+========================================================= */
+
+.security {
+
+  border-color:
+    #a855f7;
+}
+
+.security:hover,
+.security.active {
+
+  border-color:
+    #c084fc;
+
+  box-shadow:
+    0 0 35px
+    rgba(168,85,247,.25);
+}
+
+
+/* =========================================================
+   GIT
+========================================================= */
+
+.git strong {
+
+  color:
+    #fb923c;
+
+  font-size:
+    23px;
+}
+
+.git:hover,
+.git.active {
+
+  border-color:
+    #fb923c;
+
+  box-shadow:
+
+    0 0 0 1px
+    rgba(251,146,60,.18),
+
+    0 0 35px
+    rgba(249,115,22,.28),
+
+    0 20px 60px
+    rgba(0,0,0,.4);
+}
+
+
+/* =========================================================
+   PRODUCTION
+========================================================= */
+
+.final {
+
+  border-color:
+    #22c55e;
+
+  box-shadow:
+
+    0 0 40px
+    rgba(34,197,94,.1);
+
+  animation:
+    floatFinal
+    6.5s
+    ease-in-out
+    infinite;
+}
+
+.final strong {
+
+  color:
+    #4ade80;
+
+  font-size:
+    23px;
+}
+
+.final:hover,
+.final.active {
+
+  animation-play-state:
+    paused;
+
+  border-color:
+    #4ade80;
+
+  box-shadow:
+
+    0 0 0 1px
+    rgba(74,222,128,.15),
+
+    0 0 40px
+    rgba(34,197,94,.25);
+}
+
+
+/* =========================================================
+   SOFTWARE LOOP PANEL
+========================================================= */
+
+.feedback {
+
+  max-width:
+    700px;
+
+  margin:
+    20px auto 0;
+
+  padding:
+    30px;
+
+  border:
+    1px solid
+    rgba(249,115,22,.18);
+
+  border-radius:
+    18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(249,115,22,.05),
+      rgba(255,255,255,.01)
+    );
+
+  color:
+    #66758b;
+
+  font-size:
+    14px;
+
+  line-height:
+    1.75;
+}
+
+.feedback strong {
+
+  color:
+    #fb923c;
+}
+
+.feedback-arrow {
+
+  display:
+    inline-block;
+
+  color:
+    #fb923c;
+
+  font-size:
+    24px;
+
+  margin:
+    5px 8px;
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta {
+  margin-top: 50px;
+}
+
+button {
+  border: 0;
+
+  padding:
+    15px 28px;
+
+  border-radius: 10px;
+
+  background: #2563eb;
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+button:hover {
+  background: #3b82f6;
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 10px 30px
+    rgba(37,99,235,.25);
+}
+
+button:focus-visible {
+  outline:
+    2px solid #7dd3fc;
+
+  outline-offset: 4px;
+}
+
+.tagline {
+  margin-top: 25px;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes floatStart {
+
+  0% {
+    transform:
+      translate(-50%, -50%);
+  }
+
+  50% {
+    transform:
+      translate(
+        -50%,
+        calc(-50% - 7px)
+      );
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%);
+  }
+}
+
+@keyframes floatFinal {
+
+  0% {
+    transform:
+      translate(-50%, -50%);
+  }
+
+  50% {
+    transform:
+      translate(
+        -50%,
+        calc(-50% - 9px)
+      );
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (
+  prefers-reduced-motion: reduce
+) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation:
+      none !important;
+
+    transition:
+      none !important;
+
+    scroll-behavior:
+      auto !important;
+  }
+}
+
+/* =========================================================
+   TIMLEY SYSTEMS BRAND HEADER
+========================================================= */
+
+
+
+.brand-timley {
+  color: #ffffff;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.brand-systems {
+  color: #1596a5;
+  font-size: clamp(27px, 3.8vw, 40px);
+  font-weight: 800;
+  letter-spacing: 8px;
+  margin-top: 7px;
+
+}
+/* Mobile spacing */
+@media (max-width: 700px) {
+  .brand-header {
+    margin-bottom: 35px;
+  }
+}
+
+
+
+
+
+/* =========================================================
+   MOBILE — COMPACT ENGINEERING JOURNEY
+========================================================= */
+
+.journey-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+
+  .hero {
+    padding: 40px 10px 70px;
+  }
+
+  h1 {
+    font-size: clamp(27px, 7vw, 36px);
+    letter-spacing: -1.5px;
+    margin-top: 55px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 18px auto 28px;
+    padding: 0 8px;
+  }
+
+.journey-viewport {
+  width: 100%;
+  height: 75vh;
+  min-height: 560px;
+  max-height: 780px;
+
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+
+  touch-action: pan-x pan-y;
+
+  border: 1px solid rgba(96,165,250,.18);
+  border-radius: 14px;
+  background: #080b12;
+}
+
+.journey {
+  position: relative;
+
+  width: 850px;
+  min-width: 850px;
+  max-width: none;
+
+  height: 1050px;
+  min-height: 1050px;
+
+  margin: 0;
+  padding: 10px 0;
+}
+  .connections {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* SMALLER NODES */
+  .node {
+    width: 43%;
+    max-width: 175px;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 11px;
+    margin: 0;
+  }
+
+  .node small {
+    font-size: 8px;
+    margin-bottom: 4px;
+    letter-spacing: .08em;
+  }
+
+  .node strong {
+    font-size: 13px;
+    line-height: 1.15;
+    letter-spacing: -.2px;
+    overflow-wrap: anywhere;
+  }
+
+  .node p {
+    font-size: 10px;
+    line-height: 1.35;
+    margin-top: 5px;
+  }
+
+  /* LEFT SIDE — BUILD */
+  .prototype {
+    left: 50%;
+    top: 5%;
+    transform: translate(-50%, -50%);
+  }
+
+  .backend {
+    left: 25%;
+    top: 15%;
+    transform: translate(-50%, -50%);
+  }
+
+  .api {
+    left: 25%;
+    top: 27%;
+    transform: translate(-50%, -50%);
+  }
+
+  .database {
+    left: 25%;
+    top: 39%;
+    transform: translate(-50%, -50%);
+  }
+
+  .testing {
+    left: 25%;
+    top: 51%;
+    transform: translate(-50%, -50%);
+  }
+
+  .security {
+    left: 75%;
+    top: 51%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* RIGHT SIDE — CHANGE MANAGEMENT */
+  .git {
+    left: 75%;
+    top: 15%;
+    width: 43%;
+    transform: translate(-50%, -50%);
+  }
+
+  .git strong {
+    font-size: 14px;
+  }
+
+  .history {
+    left: 75%;
+    top: 27%;
+    transform: translate(-50%, -50%);
+  }
+
+  .branches {
+    left: 75%;
+    top: 39%;
+    transform: translate(-50%, -50%);
+  }
+
+  .review {
+    left: 75%;
+    top: 63%;
+    transform: translate(-50%, -50%);
+  }
+
+  .cicd {
+    left: 25%;
+    top: 63%;
+    transform: translate(-50%, -50%);
+  }
+
+  .debugging {
+    left: 75%;
+    top: 75%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* BOTTOM — RELEASE AND PRODUCTION */
+  .release {
+    left: 25%;
+    top: 75%;
+    transform: translate(-50%, -50%);
+  }
+
+  .production {
+    left: 50%;
+    top: 85%;
+    transform: translate(-50%, -50%);
+  }
+
+  .users {
+    left: 25%;
+    top: 95%;
+    transform: translate(-50%, -50%);
+  }
+
+  .problems {
+    left: 75%;
+    top: 95%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* KEEP ACTIVE EFFECTS */
+  .node:hover,
+  .node.active {
+    transform: translate(-50%, -50%) scale(1.035);
+  }
+
+  /* BACKGROUND LOOP */
+  .loop-background {
+    left: 50%;
+    top: 50%;
+    width: 90%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: .12;
+    z-index: 2;
+  }
+
+  .loop-background strong {
+    font-size: clamp(30px, 9vw, 48px);
+    letter-spacing: -2px;
+  }
+
+  .loop-background .loop-eyebrow {
+    font-size: 7px;
+  }
+
+  .loop-steps {
+    font-size: 10px;
+    margin-top: 12px;
+  }
+
+  .loop-arrow {
+    font-size: 25px;
+  }
+
+  /* FEEDBACK PANEL */
+  .feedback {
+    margin-top: 10px;
+    padding: 18px;
+    font-size: 12px;
+  }
+
+  .cta {
+    margin-top: 35px;
+  }
+
+}
+
+.brand-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0;
+  row-gap: 0;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+
+
+
+.brand-on {
+  display: inline-block;
+  font-family: "Comic Sans MS";
+  font-size: 36px;
+  font-weight: 30;
+  color: #2887f3;
+  transform: rotate(-8deg);
+  margin-right: 0px;
+  text-shadow:
+    1px 1px 0 currentColor,
+    2px 2px 0 rgba(40, 135, 243, 0.35);
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.brand-timley {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 900;
+  color: #f2f2f2;
+  line-height: 1;
+}
+
+.brand-systems {
+  display: block;
+  flex-basis: auto;
+  text-align: right;
+  font-size: 0.65rem;
+  letter-spacing: 5px;
+  margin-top: 13px;
+  margin-right: 0;
+  color: #048fb9;
+  line-height: 1;
+}
+/* MAKE TYMLEY THICKER ON MOBILE */
+@media (max-width: 700px) {
+  .brand-Tymley {
+    font-weight: 900 !important;
+    -webkit-text-stroke: 1px #111827;
+  }
+}
+
+
+/* =========================================================
+   JOURNEY INTRO POPUP — CHAMPAGNE GOLD
+========================================================= */
+
+.journey-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(20, 22, 20, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  opacity: 1;
+  visibility: visible;
+
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+/* =========================================================
+   INTRO CARD
+========================================================= */
+
+.intro-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 38px 32px;
+
+  background: linear-gradient(
+    145deg,
+    #292C29,
+    #171A18
+  );
+
+  border: 1px solid rgba(184, 149, 93, .55);
+  border-radius: 18px;
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, .55),
+    0 0 35px rgba(184, 149, 93, .12);
+
+  animation: introAppear .5s ease;
+}
+
+/* =========================================================
+   BRAND LABEL
+========================================================= */
+
+.intro-label {
+  display: block;
+  margin-bottom: 18px;
+
+  color: #C5A46D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.intro-card h2 {
+  margin: 0 0 18px;
+
+  color: #F5F2EB;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.intro-card p {
+  margin: 0 0 28px;
+
+  color: #D0CEC5;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   INTERACTIVE HINT
+========================================================= */
+
+.intro-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #C5A46D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  margin: 22px 0 10px;
+}
+
+/* =========================================================
+   OK BUTTON
+========================================================= */
+
+#introOkay {
+  width: 100%;
+  padding: 15px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #B8955D;
+  border: 1px solid #C5A46D;
+  border-radius: 8px;
+
+  color: #171A18;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+
+  transition:
+    background .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+#introOkay:hover {
+  background: #D1B47E;
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 22px rgba(184, 149, 93, .22);
+}
+
+#introOkay span {
+  font-size: 20px;
+}
+
+/* =========================================================
+   HIDE POPUP
+========================================================= */
+
+.journey-intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+
+@keyframes introAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .intro-card {
+    padding: 30px 24px;
+  }
+
+  .intro-card h2 {
+    font-size: 23px;
+  }
+
+  .intro-card p {
+    font-size: 14px;
+  }
+}
+/* STATIC DIAGRAM BUTTON */
+
+#viewDiagram {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  z-index: 30;
+
+  padding: 10px 15px;
+  border: 1px solid rgba(96,165,250,.45);
+  border-radius: 8px;
+
+  background: #111c2e;
+  color: #93c5fd;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#viewDiagram:hover {
+  background: #1e3a5f;
+}
+
+/* IMAGE POPUP */
+
+.diagram-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  padding: 25px;
+  background: rgba(0,0,0,.88);
+  backdrop-filter: blur(10px);
+
+  align-items: center;
+  justify-content: center;
+}
+
+.diagram-modal.open {
+  display: flex;
+}
+
+.diagram-card {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  max-height: 90vh;
+  overflow: auto;
+
+  padding: 25px;
+  border: 1px solid #263b59;
+  border-radius: 16px;
+
+  background: #080b12;
+  text-align: center;
+}
+
+.diagram-card h2 {
+  color: #f5f7fa;
+  margin: 0 0 8px;
+}
+
+.diagram-card p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.diagram-image-wrap {
+  margin: 20px 0;
+  overflow: auto;
+}
+
+.diagram-image-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.diagram-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+
+  padding: 5px 12px;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+}
+
+#downloadDiagram {
+  background: #1596a5;
+  color: white;
+}
+@media screen and (max-width: 700px) {
+
+  #viewDiagram {
+    display: block !important;
+    position: fixed !important;
+
+    top: auto !important;
+    bottom: 15px;
+    right: 12px;
+    left: auto;
+
+    z-index: 99999;
+
+    padding: 5px 9px;
+    font-size: 9px;
+    letter-spacing: .5px;
+
+    width: auto;
+    min-width: 0;
+    border-radius: 20px;
+  }
+
+  .diagram-card {
+    padding: 20px 12px;
+  }
+
+}
+</style> </head> <body> <main class="hero">
+
+<!-- JOURNEY INTRO POPUP -->
+<div class="journey-intro" id="journeyIntro">
+  <div class="intro-card">
+
+
+<span class="intro-label">ONTYMLEY SYSTEMS</span>
+
+<h2 class="intro-title">
+  See How Everything Connects.
+</h2>
+
+<p>
+  Software engineering is more than a series of
+  steps. It's an interconnected process where
+  every decision, change, and deployment influences
+  what comes next.
+</p>
+
+<div class="intro-hint">
+  <i class="fa-solid fa-arrow-pointer"></i>
+  <span>EXPLORE THE CONNECTIONS</span>
+</div>
+
+<p class="intro-description">
+  Hover over any stage to reveal its connected
+  processes. Watch the relationships illuminate
+  and discover how each part contributes to the
+  journey from concept to production.
+</p>
+
+    <button type="button" id="introOkay">
+      OK, LET'S GO <span>→</span>
+    </button>
+
+  </div>
+</div>
+<!-- =======================================================
+     HEADER
+======================================================== -->
+
+
+<!-- TIMLEY SYSTEMS BRAND HEADER -->
+<header class="brand-header" aria-label="OnTymley Systems">
+  <span class="brand-on">On</span>
+
+  <span class="brand-name">
+    <span class="brand-timley">Tymley</span>
+    <span class="brand-systems">SYSTEMS</span>
+  </span>
+</header>
+
+
+
+
+<h1>
+  <span>Prototype</span> to Production.
+</h1>
+
+<p class="subtitle">
+ Understand the engineering practices that turn a working prototype into production software—and the continuous cycle of maintaining, securing, and improving a live application.
+</p>
+
+<!-- =======================================================
+     JOURNEY GRAPH
+======================================================== -->
+<div class="journey-viewport">
+<section class="journey"
+  id="journey"
+  aria-label="Tymley engineering journey"
+>
+<button type="button" id="viewDiagram">
+  <span>▧</span> VIEW STATIC DIAGRAM
+</button>
+<div class="loop-background" aria-hidden="true">
+
+  <span class="loop-eyebrow">
+    ENGINEERING PRINCIPLE
+  </span>
+
+  <strong>
+    SOFTWARE<br>
+    IS A LOOP.
+  </strong>
+
+<div class="loop-steps" aria-hidden="true">
+  <span data-node="backend">Build.</span>
+  <span data-node="git">Change.</span>
+  <span data-node="testing">Test.</span>
+  <span data-node="release">Release.</span>
+  <span data-node="users">Observe.</span>
+  <span data-node="debugging">Debug.</span>
+  <span data-node="git">Repeat.</span>
+</div>
+
+
+
+
+</div>
+
+
+  <!-- =====================================================
+       SVG CONNECTIONS
+  ====================================================== -->
+
+  <svg
+    class="connections"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+
+    <!-- =================================================
+         PROTOTYPE
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="prototype"
+      data-to="backend"
+      d="M50 5 L27 14"
+    ></path>
+
+    <path
+      class="connection git-connection"
+      data-from="prototype"
+      data-to="git"
+      d="M50 5 L73 14"
+    ></path>
+
+    <!-- =================================================
+         BACKEND
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="backend"
+      data-to="api"
+      d="M27 14 L21 25"
+    ></path>
+
+    <path
+      class="connection"
+      data-from="backend"
+      data-to="security"
+      d="M27 14 L36 48"
+    ></path>
+
+    <!-- =================================================
+         API
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="api"
+      data-to="database"
+      d="M21 25 L17 36"
+    ></path>
+
+    <!-- =================================================
+         DATABASE
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="database"
+      data-to="testing"
+      d="M17 36 L24 48"
+    ></path>
+
+    <!-- =================================================
+         TESTING → SECURITY
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="testing"
+      data-to="security"
+      d="M24 48 L36 48"
+    ></path>
+
+    <!-- =================================================
+         GIT → BRANCHES
+         
+         THIS IS ONE OF THE TWO CONNECTIONS
+         THAT LIGHT UP WHEN GIT IS HOVERED.
+    ================================================== -->
+
+    <path
+      class="connection git-connection git-branch-link"
+      data-from="git"
+      data-to="branches"
+      d="M73 14 L72 27"
+    ></path>
+
+    <!-- =================================================
+         GIT → HISTORY
+
+         This remains visually connected,
+         but does NOT highlight when Git is hovered.
+    ================================================== -->
+
+    <path
+      class="connection git-connection git-history-link"
+      data-from="git"
+      data-to="history"
+      d="M73 14 L85 27"
+    ></path>
+
+    <!-- =================================================
+         HISTORY → DEBUGGING
+
+         This is the second Git-related connection
+         that becomes highlighted through Debugging.
+    ================================================== -->
+
+    <path
+      class="connection git-connection git-debug-link"
+      data-from="history"
+      data-to="debugging"
+      d="M85 27 L82 50"
+    ></path>
+
+    <!-- =================================================
+         BRANCHES → REVIEW
+    ================================================== -->
+
+    <path
+      class="connection git-connection"
+      data-from="branches"
+      data-to="review"
+      d="M72 27 L82 39"
+    ></path>
+
+    <!-- =================================================
+         REVIEW → CI/CD
+    ================================================== -->
+
+    <path
+      class="connection git-connection"
+      data-from="review"
+      data-to="cicd"
+      d="M82 39 L72 50"
+    ></path>
+
+    <!-- =================================================
+         TESTING → CI/CD
+
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="testing"
+      data-to="cicd"
+      d="M24 48 L72 50"
+    ></path>
+
+    <!-- =================================================
+         CI/CD → RELEASE
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="cicd"
+      data-to="release"
+      d="M72 50 L72 62"
+    ></path>
+
+    <!-- =================================================
+         SECURITY → PRODUCTION
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="security"
+      data-to="production"
+      d="M36 48 L50 74"
+    ></path>
+
+    <!-- =================================================
+         RELEASE → PRODUCTION
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="release"
+      data-to="production"
+      d="M72 62 L50 74"
+    ></path>
+
+    <!-- =================================================
+         PRODUCTION → USERS
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="production"
+      data-to="users"
+      d="M50 74 L50 83"
+    ></path>
+
+    <!-- =================================================
+         USERS → PROBLEMS
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="users"
+      data-to="problems"
+      d="M50 83 L50 91"
+    ></path>
+
+    <!-- =================================================
+         PROBLEMS → DEBUGGING
+    ================================================== -->
+
+    <path
+      class="connection"
+      data-from="problems"
+      data-to="debugging"
+      d="M50 91 L82 50"
+    ></path>
+
+    <!-- =================================================
+         DEBUGGING → GIT
+         
+         MAIN SOFTWARE FEEDBACK LOOP.
+         
+         This becomes orange when Git is active.
+    ================================================== -->
+
+    <path
+      class="connection git-connection loop-connection git-debug-loop"
+      data-from="debugging"
+      data-to="git"
+      d="
+        M82 50
+        C96 38,
+        96 9,
+        73 14
+      "
+    ></path>
+
+  </svg>
+
+  <!-- =====================================================
+       PROTOTYPE
+  ====================================================== -->
+
+  <div
+    class="node prototype start"
+    tabindex="0"
+    role="button"
+    data-id="prototype"
+    data-connects="backend git"
+  >
+
+    <small>Start</small>
+
+    <strong>
+      Tymley v0.1.0
+    </strong>
+
+    <p>
+      Start with a working prototype.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       BACKEND
+  ====================================================== -->
+
+  <div
+    class="node backend"
+    tabindex="0"
+    role="button"
+    data-id="backend"
+    data-connects="prototype api security"
+  >
+
+    <small>Build</small>
+
+    <strong>
+      Backend Foundation
+    </strong>
+
+    <p>
+      Build the server that powers the application.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       API
+  ====================================================== -->
+
+  <div
+    class="node api"
+    tabindex="0"
+    role="button"
+    data-id="api"
+    data-connects="backend database"
+  >
+
+    <small>Connect</small>
+
+    <strong>
+      API
+    </strong>
+
+    <p>
+      Turn application logic into usable interfaces.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       DATABASE
+  ====================================================== -->
+
+  <div
+    class="node database"
+    tabindex="0"
+    role="button"
+    data-id="database"
+    data-connects="api testing"
+  >
+
+    <small>Store</small>
+
+    <strong>
+      Database
+    </strong>
+
+    <p>
+      Persist the data your application depends on.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       TESTING
+  ====================================================== -->
+
+  <div
+    class="node testing"
+    tabindex="0"
+    role="button"
+    data-id="testing"
+    data-connects="database security cicd"
+  >
+
+    <small>Verify</small>
+
+    <strong>
+      
+    </strong>
+
+    <p>
+      Learn how to know your code actually works.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       SECURITY
+  ====================================================== -->
+
+  <div
+    class="node security"
+    tabindex="0"
+    role="button"
+    data-id="security"
+    data-connects="backend testing production"
+  >
+
+    <small>Protect</small>
+
+    <strong>
+      Security
+    </strong>
+
+    <p>
+      Authentication, authorization and validation.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       GIT
+  ====================================================== -->
+
+  <div
+    class="node git"
+    tabindex="0"
+    role="button"
+    data-id="git"
+   data-connects="branches history debugging"
+  >
+
+    <small>
+      Control Change
+    </small>
+
+    <strong>
+      Git + Code Review
+    </strong>
+
+    <p>
+      Branches, commits, pull requests,
+      history and investigation.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       HISTORY
+  ====================================================== -->
+
+  <div
+    class="node history"
+    tabindex="0"
+    role="button"
+    data-id="history"
+    data-connects="git"
+  >
+
+    <small>
+      Understand
+    </small>
+
+    <strong>
+      Code History
+    </strong>
+
+    <p>
+      Understand what changed and why.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       BRANCHES
+  ====================================================== -->
+
+  <div
+    class="node branches"
+    tabindex="0"
+    role="button"
+    data-id="branches"
+    data-connects="git"
+  >
+
+    <small>
+      Isolate
+    </small>
+
+    <strong>
+      Branches
+    </strong>
+
+    <p>
+      Make changes without disrupting
+      the main codebase.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       REVIEW
+  ====================================================== -->
+
+  <div
+    class="node review"
+    tabindex="0"
+    role="button"
+    data-id="review"
+    data-connects="branches cicd"
+  >
+
+    <small>
+      Review
+    </small>
+
+    <strong>
+      Pull Requests
+    </strong>
+
+    <p>
+      Discuss, review and improve
+      changes before merging.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       CI/CD
+  ====================================================== -->
+
+  <div
+    class="node cicd"
+    tabindex="0"
+    role="button"
+    data-id="cicd"
+    data-connects="review testing release"
+  >
+
+    <small>
+      Automate
+    </small>
+
+    <strong>
+      CI / CD
+    </strong>
+
+    <p>
+      Test, build and release automatically.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       RELEASE
+  ====================================================== -->
+
+  <div
+    class="node release"
+    tabindex="0"
+    role="button"
+    data-id="release"
+    data-connects="cicd production"
+  >
+
+    <small>
+      Ship
+    </small>
+
+    <strong>
+      Release + Deployment
+    </strong>
+
+    <p>
+      Version and deploy real software.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       PRODUCTION
+  ====================================================== -->
+
+  <div
+    class="node production final"
+    tabindex="0"
+    role="button"
+    data-id="production"
+    data-connects="release users problems security"
+  >
+
+    <small>
+      Run
+    </small>
+
+    <strong>
+      Production
+    </strong>
+
+    <p>
+      Real software running for real users.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       USERS
+  ====================================================== -->
+
+  <div
+    class="node users"
+    tabindex="0"
+    role="button"
+    data-id="users"
+    data-connects="production problems"
+  >
+
+    <small>
+      Real World
+    </small>
+
+    <strong>
+      Users
+    </strong>
+
+    <p>
+      People depend on the software you built.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       PROBLEMS
+  ====================================================== -->
+
+  <div
+    class="node problems"
+    tabindex="0"
+    role="button"
+    data-id="problems"
+    data-connects="users debugging"
+  >
+
+    <small>
+      Learn
+    </small>
+
+    <strong>
+      Problems + Incidents
+    </strong>
+
+    <p>
+      Something breaks. Now you investigate why.
+    </p>
+
+  </div>
+
+  <!-- =====================================================
+       DEBUGGING
+  ====================================================== -->
+
+  <div
+    class="node debugging"
+    tabindex="0"
+    role="button"
+    data-id="debugging"
+    data-connects="problems git"
+  >
+
+    <small>
+      Investigate
+    </small>
+
+    <strong>
+      Debugging
+    </strong>
+
+    <p>
+      Trace problems through logs,
+      code and history.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =======================================================
+     CTA
+======================================================== -->
+
+<div class="cta">
+
+
+
+</div>
+
+</main> 
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+
+
+
+<!-- STATIC DIAGRAM PREVIEW -->
+<div class="diagram-modal" id="diagramModal">
+
+  <div class="diagram-card">
+
+    <button
+      type="button"
+      id="closeDiagram"
+      class="diagram-close"
+      aria-label="Close diagram"
+    >
+      &times;
+    </button>
+
+    <h2>Engineering Journey</h2>
+
+    <p>
+      Static overview of the OnTymley engineering process.
+    </p>
+
+    <div class="diagram-image-wrap">
+      <img
+        id="diagramImage"
+        alt="OnTymley engineering journey diagram"
+      >
+    </div>
+
+    <button type="button" id="downloadDiagram">
+      Download Diagram
+    </button>
+
+  </div>
+
+</div>
+<!-- =======================================================
+     CTA
+======================================================== -->
+
+<div class="cta">
+
+
+
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<script>
+
+/* =========================================================
+   GRAPH ELEMENTS
+========================================================= */
+
+const journey = document.querySelector(".journey");
+const nodes = document.querySelectorAll(".node");
+const connections = document.querySelectorAll(".connection");
+
+
+/* =========================================================
+   MOBILE SVG CONNECTION COORDINATES
+========================================================= */
+
+const desktopPathData = new Map(
+  [...connections].map(path => [
+    path,
+    path.getAttribute("d")
+  ])
+);
+
+const mobilePathData = {
+
+  "prototype-backend": "M50 5 L25 15",
+  "prototype-git": "M50 5 L75 15",
+
+  "backend-api": "M25 15 L25 27",
+  "backend-security": "M25 15 C40 25 58 39 75 51",
+
+  "api-database": "M25 27 L25 39",
+  "database-testing": "M25 39 L25 51",
+
+  "testing-security": "M25 51 L75 51",
+
+  "git-branches": "M75 15 L75 39",
+  "git-history": "M75 15 L75 27",
+
+  "history-debugging": "M75 27 L75 75",
+
+  "branches-review": "M75 39 L75 63",
+
+  "review-cicd": "M75 63 L25 63",
+  "testing-cicd": "M25 51 L25 63",
+
+  "cicd-release": "M25 63 L25 75",
+
+  "security-production": "M75 51 C75 70 62 78 50 85",
+  "release-production": "M25 75 C32 80 40 83 50 85",
+
+  "production-users": "M50 85 C40 89 32 92 25 95",
+  "users-problems": "M25 95 L75 95",
+
+  "problems-debugging": "M75 95 L75 75",
+
+  "debugging-git": "M75 75 C90 65 90 20 75 15"
+
+};
+
+
+/* =========================================================
+   SWITCH CONNECTIONS BY SCREEN SIZE
+========================================================= */
+
+function updateJourneyConnections() {
+
+  const isMobile =
+    window.matchMedia("(max-width: 700px)").matches;
+
+  connections.forEach(path => {
+
+    const key =
+      `${path.dataset.from}-${path.dataset.to}`;
+
+    if (isMobile && mobilePathData[key]) {
+
+      path.setAttribute("d", mobilePathData[key]);
+
+    } else {
+
+      path.setAttribute("d", desktopPathData.get(path));
+
+    }
+
+  });
+
+}
+
+updateJourneyConnections();
+
+window.addEventListener("resize", updateJourneyConnections);
+
+
+/* =========================================================
+   GRAPH SELECTION STATE
+========================================================= */
+
+let selectedNode = null;
+
+
+/* =========================================================
+   CLEAR GRAPH
+========================================================= */
+
+function clearGraph() {
+
+  journey.classList.remove("is-exploring");
+
+  nodes.forEach(node => {
+
+    node.classList.remove("active", "related");
+
+  });
+
+  connections.forEach(connection => {
+
+    connection.classList.remove("related");
+
+  });
+
+}
+
+
+/* =========================================================
+   NORMAL NODE EXPLORATION
+   Same behavior for EVERY node, including Git.
+========================================================= */
+
+function exploreNode(node) {
+
+  if (!node) return;
+
+  const id = node.dataset.id;
+
+  const connected = node.dataset.connects
+    ? node.dataset.connects.trim().split(/\s+/)
+    : [];
+
+  journey.classList.add("is-exploring");
+
+  /* Selected node */
+
+  node.classList.add("active");
+
+  /* Directly connected nodes */
+
+  connected.forEach(connectedId => {
+
+    const relatedNode = document.querySelector(
+      `[data-id="${connectedId}"]`
+    );
+
+    if (relatedNode) {
+
+      relatedNode.classList.add("related");
+
+    }
+
+  });
+
+  /* Lines directly touching selected node */
+
+  connections.forEach(connection => {
+
+    const from = connection.dataset.from;
+    const to = connection.dataset.to;
+
+    if (from === id || to === id) {
+
+      connection.classList.add("related");
+
+    }
+
+  });
+
+}
+
+
+/* =========================================================
+   DESKTOP HOVER + KEYBOARD FOCUS
+========================================================= */
+
+nodes.forEach(node => {
+
+  node.addEventListener("mouseenter", () => {
+
+    if (!selectedNode) {
+
+      clearGraph();
+      exploreNode(node);
+
+    }
+
+  });
+
+  node.addEventListener("mouseleave", () => {
+
+    if (!selectedNode) {
+
+      clearGraph();
+
+    }
+
+  });
+
+  node.addEventListener("focus", () => {
+
+    if (!selectedNode) {
+
+      clearGraph();
+      exploreNode(node);
+
+    }
+
+  });
+
+  node.addEventListener("blur", () => {
+
+    if (!selectedNode) {
+
+      clearGraph();
+
+    }
+
+  });
+
+
+  /* =======================================================
+     CLICK / MOBILE TAP
+     Click once to select.
+     Click again to deselect.
+  ======================================================= */
+
+  node.addEventListener("click", () => {
+
+    if (selectedNode === node) {
+
+      selectedNode = null;
+      clearGraph();
+
+    } else {
+
+      selectedNode = node;
+
+      clearGraph();
+      exploreNode(node);
+
+    }
+
+  });
+
+});
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+function joinWaitlist() {
+
+  alert("Waitlist coming soon.");
+
+}
+
+
+/* =========================================================
+   SOFTWARE LOOP TEXT ANIMATION
+========================================================= */
+
+const loopSteps =
+  document.querySelectorAll(".loop-steps span");
+
+let loopIndex = 0;
+
+function animateLoopText() {
+
+  if (!loopSteps.length) return;
+
+  loopSteps.forEach(step => {
+
+    step.classList.remove("active");
+
+  });
+
+  loopSteps[loopIndex].classList.add("active");
+
+  loopIndex++;
+
+  if (loopIndex >= loopSteps.length) {
+
+    loopIndex = 0;
+
+  }
+
+}
+
+animateLoopText();
+
+if (loopSteps.length) {
+
+  setInterval(animateLoopText, 1000);
+
+}
+
+
+/* =========================================================
+   JOURNEY INTRO POPUP
+========================================================= */
+
+const journeyIntro =
+  document.getElementById("journeyIntro");
+
+const introOkay =
+  document.getElementById("introOkay");
+
+if (journeyIntro && introOkay) {
+
+  introOkay.addEventListener("click", () => {
+
+    journeyIntro.classList.add("hidden");
+
+  });
+
+}
+
+/* =========================================================
+   STATIC DIAGRAM PREVIEW
+========================================================= */
+
+const viewDiagram = document.getElementById("viewDiagram");
+const diagramModal = document.getElementById("diagramModal");
+const diagramImage = document.getElementById("diagramImage");
+const closeDiagram = document.getElementById("closeDiagram");
+const downloadDiagram = document.getElementById("downloadDiagram");
+
+let diagramPNG = null;
+
+if (viewDiagram && diagramModal && diagramImage) {
+
+  viewDiagram.addEventListener("click", async () => {
+
+    if (!window.html2canvas) {
+      alert("The image capture library could not load.");
+      return;
+    }
+
+    viewDiagram.disabled = true;
+    viewDiagram.textContent = "CREATING IMAGE...";
+
+    try {
+
+      const canvas = await html2canvas(journey, {
+        backgroundColor: "#080b12",
+        scale: 2,
+        useCORS: true
+      });
+
+      diagramPNG = canvas.toDataURL("image/png");
+      diagramImage.src = diagramPNG;
+      diagramModal.classList.add("open");
+
+    } catch (error) {
+
+      console.error("Diagram capture failed:", error);
+      alert("Unable to create the diagram image.");
+
+    }
+
+    viewDiagram.disabled = false;
+    viewDiagram.textContent = "▧ VIEW STATIC DIAGRAM";
+
+  });
+
+}
+
+if (closeDiagram && diagramModal) {
+
+  closeDiagram.addEventListener("click", () => {
+    diagramModal.classList.remove("open");
+  });
+
+}
+
+if (diagramModal) {
+
+  diagramModal.addEventListener("click", event => {
+
+    if (event.target === diagramModal) {
+      diagramModal.classList.remove("open");
+    }
+
+  });
+
+}
+
+if (downloadDiagram) {
+
+  downloadDiagram.addEventListener("click", () => {
+
+    if (!diagramPNG) return;
+
+    const link = document.createElement("a");
+    link.href = diagramPNG;
+    link.download = "ontymley-engineering-journey.png";
+    link.click();
+
+  });
+
+}
+
+
+</script> </body> </html
+
